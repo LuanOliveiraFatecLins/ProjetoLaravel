@@ -37,7 +37,7 @@ Route::middleware('auth')->group(function () {
         return view('produto.confirmaExcluir', ['id' => $id, 'nome' => $nome]);
     });
     Route::delete('/produto/excluir/{id}',[ProdutoController::class,'excluir']);
-    Route::get('/produto/pesquisar', [FornecedorController::class, 'pesquisar'])->name('produto.pesquisar'); 
+    Route::get('/produto/pesquisar', [ProdutoController::class, 'pesquisar'])->name('produto.pesquisar'); 
     
 
     Route::middleware(Permissao::class.':Normal')->group(function () {
@@ -49,7 +49,7 @@ Route::middleware('auth')->group(function () {
             return view('produto.confirmaExcluir', ['id' => $id, 'nome' => $nome]);
         });
         Route::delete('/produto/excluir/{id}',[ProdutoController::class,'excluir']);
-        Route::get('/produto/pesquisar', [FornecedorController::class, 'pesquisar'])->name('produto.pesquisar'); 
+        Route::get('/produto/pesquisar', [ProdutoController::class, 'pesquisar'])->name('produto.pesquisar'); 
     });
     Route::middleware(Permissao::class.':Admin')->group(function () {
         Route::get('/user',[UserController::class,'index']);
@@ -74,6 +74,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/cliente/pesquisar', [ClienteController::class, 'pesquisar'])->name('cliente.pesquisar'); 
     Route::resource('cliente',ClienteController::class); 
     Route::resource('pedido',PedidoController::class); 
+
+    // Relatório: formulário e envio para listar todos os pedidos de um Cliente
+    Route::get('/pedido/relatorio', [\App\Http\Controllers\PedidoController::class, 'relatorioForm'])->name('pedido.relatorio.form');
+    Route::post('/pedido/relatorio', [\App\Http\Controllers\PedidoController::class, 'relatorioResultado'])->name('pedido.relatorio.resultado');
+
     //Route::resource('item-pedido',ItemPedidoController::class); 
     Route::post('/item-pedido/store/{pedido}',[ItemPedidoController::class,'store'])->name('item-pedido.store'); 
     Route::get('/item-pedido/create/{pedido}/{cliente_id}/{cliente_nome}', [ItemPedidoController::class, 'create'])->name('item-pedido.create'); 

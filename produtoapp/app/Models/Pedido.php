@@ -11,21 +11,15 @@ class Pedido extends Model
 
     protected $fillable = ['cliente_id']; 
 
- 
-
     public function cliente(){ 
-
         //1 Pedido pertence a 1 Cliente 
-
         return $this->belongsTo('App\Models\Cliente'); 
-
     } 
 
- 
-
     public function produtos(){
-    return $this->belongsToMany(Produto::class, 'itens_pedidos')
-                ->withPivot(['quantidade', 'valor_unitario']);
-}
-
+        // ADICIONEI 'total' ao withPivot para que possamos acessar pivot->total
+        return $this->belongsToMany(Produto::class, 'itens_pedidos')
+                    ->withPivot(['quantidade', 'valor_unitario', 'total'])
+                    ->withTimestamps();
+    }
 }

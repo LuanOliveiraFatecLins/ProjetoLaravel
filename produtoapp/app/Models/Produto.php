@@ -9,15 +9,18 @@ class Produto extends Model
 {
     use HasFactory;
 
-     //Permite atribuição em massa nos campos nome, preco, descricao e quantidade
-
     protected $fillable = ['nome', 'fornecedor_id', 'preco', 'descricao', 'quantidade']; 
 
-        public function fornecedor(){ 
+    public function fornecedor()
+    {
+        //1 Produto pertence a 1 Fornecedor
+        return $this->belongsTo('App\Models\Fornecedor');
+    }
 
-        //1 Produto pertence a 1 Fornecedor 
-
-        return $this->belongsTo('App\Models\Fornecedor'); 
-
-    } 
+    public function pedidos()
+    {
+        return $this->belongsToMany(Pedido::class, 'itens_pedidos')
+                    ->withPivot(['quantidade', 'valor_unitario', 'total'])
+                    ->withTimestamps();
+    }
 }
