@@ -1,0 +1,8 @@
+antes de mostrar, abrir:
+
+npm run dev
+
+php artisan serve
+
+            'username' => env('DB_USERNAME', 'produser'),
+            'password' => env('DB_PASSWORD', '  '),
